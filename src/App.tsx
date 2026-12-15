@@ -101,7 +101,7 @@ export default function App() {
   // "Ask about this" guide: suggestions follow what the person is doing.
   const guide = useRef<Guide | null>(null);
   useEffect(() => {
-    const g = createGuide({ page: "schema-editor-demo", title: "Schema Editor", items: ITEMS, topics: TOPICS, topic: "app", email: "nordfeltkel@gmail.com" });
+    const g = createGuide({ page: "schema-editor-demo", title: "Schema Editor", items: ITEMS, topics: TOPICS, topic: "app", email: "kelnordfelt@gmail.com" });
     guide.current = g;
     return () => g.destroy();
   }, []);

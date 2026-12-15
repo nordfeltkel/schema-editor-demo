@@ -81,7 +81,7 @@ export function Tour({ onOpenApp }: { onOpenApp: () => void }) {
       items: ITEMS,
       topics: TOPICS,
       topic: "tour",
-      email: "nordfeltkel@gmail.com",
+      email: "kelnordfelt@gmail.com",
       trigger: askRef.current,
     });
     guide.current = g;
