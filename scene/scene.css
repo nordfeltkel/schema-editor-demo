@@ -1,0 +1,53 @@
+/* Card animation: 720 x 540 CSS px, filmed at 16/9 scale (1280 x 960). Light canvas, as in the Figma tree spec. */
+.s-stage { position: relative; width: 720px; height: 540px; overflow: hidden; }
+.s-stage.full { width: 1440px; height: 900px; }
+.s-frame { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) 258px; background: #f5f5f5; }
+.s-canvas { position: relative; overflow: hidden; padding: 24px; background: #f5f5f5; }
+.s-frame .s-panel { grid-area: auto; overflow: hidden; }
+.s-frame .ti { cursor: default; }
+.s-grow { overflow: hidden; }
+.s-pill { margin-left: 10px; }
+.s-btn { position: relative; }
+.s-btn.hot { background: rgba(0, 0, 0, .07); color: var(--ink-2); }
+.s-btn.down { background: rgba(0, 0, 0, .13); }
+.s-tip { position: absolute; z-index: 30; left: 50%; top: calc(100% + 8px); transform: translateX(-50%); padding: 5px 8px 6px; border-radius: 4px; background: #747474; color: #fff; font-size: 12px; line-height: 14px; white-space: nowrap; }
+.s-tip::before { content: ""; position: absolute; left: 50%; top: -4px; transform: translateX(-50%); border: 4px solid transparent; border-top: 0; border-bottom-color: #747474; }
+
+/* static stand-ins for form controls, styled like the demo's */
+.s-label { display: inline-flex; align-items: center; gap: 3px; }
+.s-input { display: flex; align-items: center; height: 32px; padding: 0 10px; border: 1px solid var(--line-2); border-radius: 4px; background: #fff; font-size: 14px; color: var(--ink-2); white-space: nowrap; overflow: hidden; }
+.s-input .ph { color: var(--muted); font-style: italic; }
+.s-input.focus { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+.s-input.hot:not(.focus) { border-color: var(--ink-3); }
+.s-combo .s-input { flex: 1; border-radius: 4px 0 0 4px; }
+.s-combo .combo-btn { cursor: default; }
+.s-list { top: calc(100% + 4px); max-height: none; }
+.caret { display: inline-block; width: 1.5px; height: 17px; margin-left: 1px; background: var(--ink); }
+.s-reveal { overflow: hidden; }
+.s-switch { display: inline-flex; align-items: center; gap: 8px; height: 32px; font-size: 14px; color: var(--ink-2); }
+.s-switch-hit { display: inline-flex; border-radius: 9px; }
+.s-switch.hot .s-switch-hit { box-shadow: 0 0 0 3px rgba(20, 115, 230, .18); }
+.s-checks { display: flex; align-items: center; gap: 18px; height: 32px; }
+.s-check { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); }
+.s-cb { box-sizing: border-box; width: 14px; height: 14px; border: 2px solid var(--muted); border-radius: 2px; background: var(--field); }
+.s-cb.on { border-color: var(--blue); background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath transform='translate(0 -9)' fill='%23FAFAFA' d='M5.788 19.9997C5.480 19.9996 5.190 19.8575 5.000 19.6147L2.712 16.6147C2.480 16.3342 2.419 15.9497 2.552 15.6109C2.685 15.272 2.992 15.0324 3.353 14.9854C3.714 14.9384 4.072 15.0913 4.288 15.3847L5.788 17.3757L9.712 12.3847C9.928 12.0913 10.286 11.9384 10.647 11.9854C11.008 12.0324 11.315 12.272 11.449 12.6109C11.582 12.9497 11.520 13.3343 11.288 13.6147L6.576 19.6147C6.387 19.8575 6.096 19.9996 5.788 19.9997Z'/%3E%3C/svg%3E") center / 14px 14px no-repeat; background-origin: border-box; }
+.s-check.hot .s-cb:not(.on) { border-color: var(--ink-2); }
+.s-add { display: inline-flex; align-items: center; cursor: default; }
+.s-add.hot:not([aria-disabled]) { background: var(--blue-hover); }
+.s-add.down:not([aria-disabled]) { background: #0a5ac0; }
+
+.s-cursor { position: absolute; z-index: 100; pointer-events: none; transform-origin: 1.5px 1.5px; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .3)); }
+.s-ripple { position: absolute; z-index: 99; border: 2px solid var(--blue); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+.s-veil { position: absolute; inset: 0; z-index: 200; background: #f5f5f5; }
+
+/* full-screen layout (case study hero) */
+.s-frame.full { grid-template-columns: 258px minmax(0, 1fr) 258px; grid-template-rows: 66px minmax(0, 1fr); grid-template-areas: "top top top" "left center right"; }
+.s-frame.full .s-panel { grid-area: right; }
+.s-frame.full .center { background: #f5f5f5; }
+.s-frame.full .s-canvas { flex: 1; background: #f5f5f5; }
+.s-btnlike { display: inline-grid; place-items: center; }
+.s-search { display: flex; align-items: center; height: 32px; padding: 0 30px 0 36px; border: 1px solid var(--line); border-radius: 4px; background: #fff; font-size: 14px; font-style: italic; color: var(--muted); }
+.cb-gap { margin-right: 8px; flex: none; }
+.s-disabled { background: var(--canvas); border-color: var(--canvas); color: var(--muted-2); }
+.s-disabled svg { color: var(--line-2); }
+.s-new .txt { color: var(--blue); font-weight: 600; }
